@@ -1,0 +1,32 @@
+/* Flip PDF Plus Pro 7.1.11: desktop popup-video only.
+   Static-code-derived candidate; validate in read.exe before distribution.
+   Requires a WebView2 version supporting :has(). */
+.lightbox-content:has(.popup-video) {
+  width: min(90vw, 142.222222vh) !important;
+  max-width: min(90vw, 142.222222vh) !important;
+  height: min(50.625vw, 80vh) !important;
+  max-height: min(50.625vw, 80vh) !important;
+}
+.lightbox-content:has(.popup-video) .content-container,
+.lightbox-content:has(.popup-video) .box-main,
+.lightbox-content:has(.popup-video) .content {
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+.lightbox-content:has(.popup-video) .popup-video {
+  width: 100% !important;
+  height: 100% !important;
+}
+.lightbox-content:has(.popup-video) .popup-video video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+.lightbox-content:has(.popup-video) .popup-video .YoutubePlayerIframe,
+.lightbox-content:has(.popup-video) .popup-video iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  display: block !important;
+}

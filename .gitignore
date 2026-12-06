@@ -1,0 +1,8 @@
+# Exclude large source PDFs and raw background image (exceeds/unneeded for Cloudflare Pages)
+*.pdf
+雲朵底圖.jpg
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

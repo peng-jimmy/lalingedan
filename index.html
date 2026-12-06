@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>排灣族鼻笛電子書與紀錄片｜老師，教我吹鼻笛</title>
+  <meta name="description" content="排灣族口鼻笛文化傳習電子書與紀錄片入口首頁：包含 2025《老師 四年了 我們還要吹鼻笛》、2026《老師，教我吹鼻笛》學習工具書與《老師四年了我們還要吹鼻笛紀錄片》。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="排灣族鼻笛電子書與紀錄片｜老師，教我吹鼻笛" />
+  <meta property="og:description" content="氣息連著土地，音符牽起祖靈・比悠瑪部落口鼻笛傳習紀實與學習電子書及紀錄片入口。" />
+  <meta property="og:image" content="./2026html/files/shot.png" />
+  <link rel="icon" href="./2026html/files/extfile/htmlIcon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #2B231D;
+      --earth: #5C4C3E;
+      --paper: rgba(253, 247, 236, 0.92);
+      --gold-border: rgba(184, 138, 92, 0.38);
+      --forest: #2A5742;
+      --forest-hover: #214534;
+      --terracotta: #A8422D;
+      --terracotta-hover: #8C3523;
+      --indigo: #2B4C6F;
+      --indigo-hover: #203B57;
+      --shadow-card: 0 18px 42px -12px rgba(43, 35, 29, 0.22), 0 4px 12px rgba(43, 35, 29, 0.08);
+      --shadow-card-hover: 0 26px 54px -12px rgba(43, 35, 29, 0.30), 0 8px 20px rgba(43, 35, 29, 0.12);
+      --radius-card: 22px;
+      --radius-btn: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      background-color: #E8B890;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 固定滿版雲朵背景與柔和暖色遮罩 */
+    .sky-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url("./assets/bg-sky.jpg");
+      background-size: cover;
+      background-position: center 42%;
+      background-repeat: no-repeat;
+      transform: translateZ(0);
+    }
+
+    .sky-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 249, 238, 0.56) 0%, rgba(255, 240, 222, 0.24) 55%, rgba(43, 35, 29, 0.14) 100%),
+        linear-gradient(180deg, rgba(253, 247, 236, 0.42) 0%, rgba(253, 247, 236, 0.12) 45%, rgba(43, 35, 29, 0.18) 100%);
+    }
+
+    /* 主容器 */
+    .page-shell {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(28px, 4.5vw, 52px) clamp(16px, 3vw, 32px) 36px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* 頁首視覺區 */
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto clamp(24px, 3.8vw, 40px);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(253, 247, 236, 0.78);
+      border: 1px solid rgba(184, 138, 92, 0.42);
+      color: var(--earth);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 14px rgba(43, 35, 29, 0.06);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-shadow: 0 2px 14px rgba(255, 250, 242, 0.85);
+    }
+
+    .hero-subtitle {
+      margin: 12px auto 0;
+      font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+      color: #3D3128;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 10px rgba(255, 250, 242, 0.9);
+    }
+
+    /* 呼應 2026 封面的排灣族菱形織紋與枝葉分隔線 */
+    .ornament-divider {
+      margin: 18px auto 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: min(360px, 88%);
+    }
+
+    .ornament-divider svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 1px 4px rgba(255, 250, 242, 0.8));
+    }
+
+    /* 三卡網格區 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 2.4vw, 28px);
+      align-items: stretch;
+    }
+
+    /* 卡片本體 */
+    .entry-card {
+      background: var(--paper);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 18px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .entry-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--forest));
+      opacity: 0.9;
+    }
+
+    .entry-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(184, 138, 92, 0.65);
+    }
+
+    .entry-card--2025 {
+      --card-accent: var(--forest);
+      --card-accent-hover: var(--forest-hover);
+      --badge-bg: rgba(42, 87, 66, 0.11);
+      --stage-bg: radial-gradient(circle at 50% 38%, #F8F5EC 0%, #E7ECDF 100%);
+    }
+
+    .entry-card--2026 {
+      --card-accent: var(--terracotta);
+      --card-accent-hover: var(--terracotta-hover);
+      --badge-bg: rgba(168, 66, 45, 0.11);
+      --stage-bg: radial-gradient(circle at 50% 38%, #FCF5EA 0%, #F2E0CB 100%);
+    }
+
+    .entry-card--video {
+      --card-accent: var(--indigo);
+      --card-accent-hover: var(--indigo-hover);
+      --badge-bg: rgba(43, 76, 111, 0.11);
+      --stage-bg: radial-gradient(circle at 50% 38%, #F7F3EC 0%, #E5E7EB 100%);
+    }
+
+    /* 統一媒體展示框：溫潤乾淨的羊皮紙漸層底色 */
+    .media-stage {
+      height: 260px;
+      border-radius: 14px;
+      background: var(
+        --stage-bg,
+        radial-gradient(circle at 50% 40%, #FBF5E9 0%, #EFE1C8 100%)
+      );
+      border: 1px solid rgba(184, 138, 92, 0.24);
+      box-shadow: inset 0 0 0 1px rgba(184, 138, 92, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .book-frame {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .book-cover {
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 5px 8px 8px 5px;
+      box-shadow:
+        -4px 0 8px rgba(43, 35, 29, 0.14),
+        0 12px 24px rgba(43, 35, 29, 0.28);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .entry-card:hover .book-cover {
+      transform: scale(1.035) translateY(-2px);
+    }
+
+    /* YouTube 縮圖框 */
+    .video-stage-btn {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      width: 100%;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(43, 35, 29, 0.28);
+      background: #1B232E;
+    }
+
+    .video-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .entry-card--video:hover .video-thumb,
+    .video-stage-btn:hover .video-thumb {
+      transform: scale(1.04);
+      filter: brightness(0.92);
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(20, 26, 34, 0.12) 0%, rgba(20, 26, 34, 0.36) 100%);
+      transition: background 0.25s ease;
+    }
+
+    .play-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(168, 66, 45, 0.94);
+      color: #FFFDF8;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 0 6px rgba(255, 253, 248, 0.28);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    .entry-card--video:hover .play-circle,
+    .video-stage-btn:hover .play-circle {
+      transform: scale(1.1);
+      background: #C44A31;
+    }
+
+    .play-circle svg {
+      width: 24px;
+      height: 24px;
+      margin-left: 3px;
+      fill: currentColor;
+    }
+
+    /* 卡片文字區 */
+    .card-body {
+      padding: 16px 4px 0;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--card-accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .card-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: currentColor;
+      border-radius: 1px;
+    }
+
+    .card-title {
+      margin: 10px 0 8px;
+      font-family: "Noto Serif TC", "Songti TC", serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      margin: 0 0 20px;
+      font-size: 0.93rem;
+      color: var(--earth);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    /* CTA 按鈕 */
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: var(--radius-btn);
+      background: var(--card-accent);
+      color: #FFFDF8;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -6px rgba(43, 35, 29, 0.35);
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-cta:hover {
+      background: var(--card-accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px -6px rgba(43, 35, 29, 0.42);
+    }
+
+    .card-cta:focus-visible,
+    .book-frame:focus-visible,
+    .video-stage-btn:focus-visible,
+    .dialog-close:focus-visible {
+      outline: 3px solid #D97706;
+      outline-offset: 3px;
+    }
+
+    /* 頁尾 */
+    .page-footer {
+      margin-top: clamp(28px, 4vw, 42px);
+      text-align: center;
+      color: #3B2E24;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(253, 247, 236, 0.78);
+      border: 1px solid rgba(184, 138, 92, 0.35);
+      backdrop-filter: blur(6px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    /* 原生 <dialog> YouTube 燈箱播放器 */
+    dialog.video-dialog {
+      width: min(94vw, calc((88dvh - 110px) * 16 / 9));
+      max-width: 94vw;
+      max-height: 92dvh;
+      padding: 0;
+      border: 1px solid rgba(235, 206, 172, 0.35);
+      border-radius: 20px;
+      background: #1C1714;
+      color: #FDF7EC;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58);
+      overflow: hidden;
+      margin: auto;
+    }
+
+    dialog.video-dialog::backdrop {
+      background: rgba(22, 17, 14, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #27201B;
+      border-bottom: 1px solid rgba(253, 247, 236, 0.12);
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FDF7EC;
+    }
+
+    .dialog-close {
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(253, 247, 236, 0.22);
+      background: rgba(253, 247, 236, 0.08);
+      color: #FDF7EC;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .dialog-close:hover {
+      background: rgba(168, 66, 45, 0.85);
+    }
+
+    .dialog-player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0E0C0A;
+    }
+
+    .dialog-player-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .dialog-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: #221C18;
+      font-size: 0.85rem;
+      color: #D5C7B8;
+    }
+
+    .dialog-ext-link {
+      color: #F4B97A;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .dialog-ext-link:hover {
+      text-decoration: underline;
+    }
+
+    /* FHD+ / 2K 大螢幕自適應 */
+    @media (min-width: 1600px) {
+      .page-shell {
+        max-width: 1480px;
+      }
+
+      .hero {
+        max-width: 920px;
+        margin-bottom: 42px;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.95rem;
+        padding: 6px 18px;
+      }
+
+      .hero-title {
+        font-size: 3.35rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.24rem;
+      }
+
+      .ornament-divider {
+        width: 420px;
+      }
+
+      .cards-grid {
+        gap: 34px;
+      }
+
+      .entry-card {
+        padding: 22px 22px 26px;
+        border-radius: 26px;
+      }
+
+      .media-stage {
+        height: 340px;
+        padding: 18px;
+      }
+
+      .card-badge {
+        font-size: 0.88rem;
+        padding: 5px 14px;
+      }
+
+      .card-title {
+        font-size: 1.48rem;
+      }
+
+      .card-desc {
+        font-size: 1.05rem;
+        margin-bottom: 24px;
+      }
+
+      .card-cta {
+        min-height: 54px;
+        font-size: 1.06rem;
+      }
+
+      .play-circle {
+        width: 70px;
+        height: 70px;
+      }
+
+      .play-circle svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .footer-pill {
+        font-size: 0.94rem;
+        padding: 10px 24px;
+      }
+    }
+
+    /* UHD / 4K 超大螢幕自適應 */
+    @media (min-width: 2200px) {
+      .page-shell {
+        max-width: 1880px;
+      }
+
+      .hero {
+        max-width: 1120px;
+        margin-bottom: 52px;
+      }
+
+      .hero-eyebrow {
+        font-size: 1.08rem;
+        padding: 8px 22px;
+      }
+
+      .hero-title {
+        font-size: 4.1rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.48rem;
+      }
+
+      .ornament-divider {
+        width: 500px;
+      }
+
+      .cards-grid {
+        gap: 44px;
+      }
+
+      .entry-card {
+        padding: 28px 28px 34px;
+        border-radius: 30px;
+      }
+
+      .media-stage {
+        height: 440px;
+        padding: 22px;
+      }
+
+      .card-badge {
+        font-size: 0.98rem;
+        padding: 6px 16px;
+      }
+
+      .card-title {
+        font-size: 1.78rem;
+      }
+
+      .card-desc {
+        font-size: 1.22rem;
+        margin-bottom: 28px;
+      }
+
+      .card-cta {
+        min-height: 64px;
+        font-size: 1.22rem;
+      }
+
+      .play-circle {
+        width: 84px;
+        height: 84px;
+      }
+
+      .play-circle svg {
+        width: 34px;
+        height: 34px;
+      }
+
+      .footer-pill {
+        font-size: 1.06rem;
+        padding: 12px 28px;
+      }
+    }
+
+    /* RWD 平板與手機版調整 */
+    @media (max-width: 959px) {
+      .cards-grid {
+        grid-template-columns: minmax(0, 500px);
+        justify-content: center;
+        gap: 22px;
+      }
+
+      .media-stage {
+        height: 245px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-eyebrow {
+        font-size: 0.76rem;
+        padding: 4px 12px;
+      }
+
+      .hero-title-part {
+        display: block;
+      }
+
+      .media-stage {
+        height: 220px;
+        padding: 12px;
+      }
+
+      .entry-card {
+        padding: 15px 15px 18px;
+        border-radius: 18px;
+      }
+
+      .card-title {
+        font-size: 1.18rem;
+      }
+
+      .play-circle {
+        width: 52px;
+        height: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <header class="hero">
+      <p class="hero-eyebrow">sinsi, tului a ken tua palalingedan · 排灣族口鼻笛文化傳習</p>
+      <h1 class="hero-title"><span class="hero-title-part">排灣族鼻笛</span><span class="hero-title-part">電子書與紀錄片</span></h1>
+      <p class="hero-subtitle">氣息連著土地，音符牽起祖靈・比悠瑪部落口鼻笛傳習紀實與學習</p>
+
+      <div class="ornament-divider" aria-hidden="true">
+        <svg viewBox="0 0 360 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 14H126" stroke="#5C4C3E" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+          <path d="M234 14H348" stroke="#5C4C3E" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+          <path d="M98 14C92 7 82 6 76 11C83 14 91 15 98 14Z" fill="#2A5742" opacity="0.82" />
+          <path d="M114 14C109 20 100 22 94 17C101 14 108 13 114 14Z" fill="#2A5742" opacity="0.72" />
+          <polygon points="152,14 160,7 168,14 160,21" fill="#A8422D" />
+          <polygon points="160,11 163,14 160,17 157,14" fill="#FDF7EC" />
+          <polygon points="180,4 190,14 180,24 170,14" fill="#2B231D" />
+          <polygon points="180,9 185,14 180,19 175,14" fill="#E8B890" />
+          <polygon points="192,14 200,7 208,14 200,21" fill="#2A5742" />
+          <polygon points="200,11 203,14 200,17 197,14" fill="#FDF7EC" />
+          <path d="M262 14C268 7 278 6 284 11C277 14 269 15 262 14Z" fill="#2A5742" opacity="0.82" />
+          <path d="M246 14C251 20 260 22 266 17C259 14 252 13 246 14Z" fill="#2A5742" opacity="0.72" />
+        </svg>
+      </div>
+    </header>
+
+    <section class="cards-grid" aria-label="電子書與紀錄片入口">
+      <!-- 卡片 1：2025 電子書 -->
+      <article class="entry-card entry-card--2025">
+        <div class="media-stage">
+          <a class="book-frame" href="./2025html/index.html" aria-label="閱讀 2025 電子書：老師 四年了 我們還要吹鼻笛">
+            <img
+              class="book-cover"
+              src="./2025html/files/shot.png"
+              alt="《老師 四年了 我們還要吹鼻笛》2025 電子書封面"
+              loading="eager"
+            />
+          </a>
+        </div>
+        <div class="card-body">
+          <span class="card-badge">2025 傳習紀實</span>
+          <h2 class="card-title">老師 四年了 我們還要吹鼻笛</h2>
+          <p class="card-desc">
+            記錄人間國寶謝水能藝師與藝生們歷時四年的比悠瑪部落習藝歷程，呈現排灣族口鼻笛的歷史記憶與創作故事。
+          </p>
+          <a class="card-cta" href="./2025html/index.html">
+            閱讀 2025 電子書 <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 卡片 2：2026 電子書 -->
+      <article class="entry-card entry-card--2026">
+        <div class="media-stage">
+          <a class="book-frame" href="./2026html/index.html" aria-label="閱讀 2026 電子書：老師，教我吹鼻笛">
+            <img
+              class="book-cover"
+              src="./2026html/files/shot.png"
+              alt="《老師，教我吹鼻笛》2026 鼻笛學習工具書封面"
+              loading="eager"
+            />
+          </a>
+        </div>
+        <div class="card-body">
+          <span class="card-badge">2026 學習工具書</span>
+          <h2 class="card-title">老師，教我吹鼻笛</h2>
+          <p class="card-desc">
+            結合族語對話與指法示範的鼻笛學習工具書，帶領初學者從氣息、按孔到旋律，一步步走進鼻笛的溫柔樂音。
+          </p>
+          <a class="card-cta" href="./2026html/index.html">
+            閱讀 2026 電子書 <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 卡片 3：YouTube 紀錄片 -->
+      <article class="entry-card entry-card--video">
+        <div class="media-stage">
+          <button
+            type="button"
+            class="video-stage-btn js-open-video"
+            aria-label="播放《老師四年了我們還要吹鼻笛紀錄片》"
+          >
+            <div class="video-thumb-wrap">
+              <img
+                class="video-thumb"
+                src="./assets/cover-yt.jpg"
+                alt="《老師四年了我們還要吹鼻笛紀錄片》YouTube 影片縮圖"
+                loading="eager"
+              />
+              <span class="play-overlay" aria-hidden="true">
+                <span class="play-circle">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                </span>
+              </span>
+            </div>
+          </button>
+        </div>
+        <div class="card-body">
+          <span class="card-badge">紀錄影片</span>
+          <h2 class="card-title">老師四年了我們還要吹鼻笛紀錄片</h2>
+          <p class="card-desc">
+            透過影像記錄鼻笛製管、吹奏呼吸與師徒之間的真實互動，聆聽山林間繚繞不絕的文化氣息與動人樂章。
+          </p>
+          <button type="button" class="card-cta js-open-video">
+            <span aria-hidden="true">▶</span> 立即觀看紀錄片
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <div class="footer-pill">
+        <span>排灣族雙管鼻笛數位典藏與教學推廣</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 原生 <dialog> YouTube 燈箱播放器 -->
+  <dialog id="video-dialog" class="video-dialog" closedby="any" aria-labelledby="video-dialog-title">
+    <div class="dialog-header">
+      <h2 id="video-dialog-title" class="dialog-title">老師四年了我們還要吹鼻笛紀錄片</h2>
+      <button type="button" class="dialog-close" id="close-video-btn" aria-label="關閉影片視窗">✕</button>
+    </div>
+    <div class="dialog-player-wrap">
+      <iframe
+        id="yt-iframe"
+        src=""
+        title="老師四年了我們還要吹鼻笛紀錄片"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <div class="dialog-footer">
+      <span>按 Esc 或點擊視窗外即可關閉播放器</span>
+      <a class="dialog-ext-link" href="https://youtu.be/mDndv-aO1ms" target="_blank" rel="noopener noreferrer">
+        前往 YouTube 觀看 ↗
+      </a>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const YT_EMBED_URL = "https://www.youtube.com/embed/mDndv-aO1ms?autoplay=1&rel=0";
+      const videoDialog = document.getElementById("video-dialog");
+      const ytIframe = document.getElementById("yt-iframe");
+      const closeVideoBtn = document.getElementById("close-video-btn");
+      const openVideoTriggers = document.querySelectorAll(".js-open-video");
+
+      function openVideoModal() {
+        ytIframe.src = YT_EMBED_URL;
+        if (typeof videoDialog.showModal === "function") {
+          videoDialog.showModal();
+        } else {
+          window.open("https://youtu.be/mDndv-aO1ms", "_blank", "noopener,noreferrer");
+        }
+      }
+
+      function closeVideoModal() {
+        if (videoDialog.open) {
+          videoDialog.close();
+        }
+        ytIframe.src = "";
+      }
+
+      openVideoTriggers.forEach(function (btn) {
+        btn.addEventListener("click", openVideoModal);
+      });
+
+      closeVideoBtn.addEventListener("click", closeVideoModal);
+
+      videoDialog.addEventListener("close", function () {
+        ytIframe.src = "";
+      });
+
+      // Fallback: 針對尚未支援 closedby="any" 的瀏覽器點擊背景關閉
+      videoDialog.addEventListener("click", function (event) {
+        if (event.target === videoDialog) {
+          closeVideoModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
